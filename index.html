@@ -275,7 +275,7 @@ async function checkPackCode() {
   );
 
   if (error) {
-    message.textContent = "SOMETHING WENT WRONG. PLEASE TRY AGAIN.";
+    message.textContent = error.message;
     button.disabled = false;
     return;
   }
