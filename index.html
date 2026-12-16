@@ -100,7 +100,17 @@ button {
   transition: transform 0.7s;
   transform-style: preserve-3d;
 }
+.card.shaking .card-inner {
+  animation: cardShake 0.45s ease-in-out;
+}
 
+@keyframes cardShake {
+  0%, 100% { transform: rotateY(0deg) translateX(0); }
+  20% { transform: rotateY(0deg) translateX(-5px); }
+  40% { transform: rotateY(0deg) translateX(5px); }
+  60% { transform: rotateY(0deg) translateX(-4px); }
+  80% { transform: rotateY(0deg) translateX(4px); }
+}
 .card.flipped .card-inner {
   transform: rotateY(180deg);
 }
@@ -188,16 +198,21 @@ function openPack() {
       </div>
     `;
 
-    card.addEventListener("click", function() {
-      if (card.classList.contains("flipped")) return;
+   card.addEventListener("click", function() {
+  if (card.classList.contains("flipped")) return;
 
-      card.classList.add("flipped");
+  card.classList.add("shaking");
 
-      if (document.querySelectorAll(".card.flipped").length === 3) {
-        document.getElementById("message").textContent =
-          "ALL 3 CARDS REVEALED! THANK YOU FOR OPENING A PACK!";
-      }
-    });
+  setTimeout(function() {
+    card.classList.remove("shaking");
+    card.classList.add("flipped");
+
+    if (document.querySelectorAll(".card.flipped").length === 3) {
+      document.getElementById("message").textContent =
+        "ALL 3 CARDS REVEALED! THANK YOU FOR OPENING A PACK!";
+    }
+  }, 450);
+});
 
     pack.appendChild(card);
   }
