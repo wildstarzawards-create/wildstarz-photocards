@@ -85,6 +85,27 @@ button {
 }
 
 #pack {
+  #pack.burst {
+  animation: packBurst 0.6s ease-out;
+}
+
+@keyframes packBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: brightness(2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: brightness(1.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
   display: none;
   justify-content: center;
   gap: 14px;
@@ -203,7 +224,7 @@ function openPack() {
 
   const pack = document.getElementById("pack");
   pack.style.display = "flex";
-
+pack.classList.add("burst");
   document.getElementById("message").textContent =
     "Tap each card to reveal your member!";
 
