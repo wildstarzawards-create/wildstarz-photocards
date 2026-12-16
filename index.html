@@ -242,7 +242,7 @@ button {
 const SUPABASE_URL = "https://qsidoqkrsgsxfezkqdwg.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_WiOHh1VAbgqD29IUWOrHlQ_wy0RJyMY";
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const cardBack = "image0.png";
 
 const members = [
@@ -269,7 +269,7 @@ async function checkPackCode() {
   button.disabled = true;
   message.textContent = "CHECKING YOUR CODE...";
 
-  const { data, error } = await supabase.rpc(
+  const { data, error } = await supabaseClient.rpc(
     "redeem_pack_code",
     { p_code: code }
   );
