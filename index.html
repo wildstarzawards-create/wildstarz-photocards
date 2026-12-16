@@ -29,6 +29,7 @@ p { color: #e1d6ed; }
 #opening {
   margin: 25px auto;
 }
+
 .sparkle {
   position: fixed;
   pointer-events: none;
@@ -52,12 +53,14 @@ p { color: #e1d6ed; }
     transform: scale(0.2) rotate(180deg);
   }
 }
+
 #cover {
   width: min(85vw, 350px);
   display: block;
   margin: 0 auto 25px;
   border-radius: 12px;
 }
+
 #cover.shaking {
   animation: packShake 0.15s infinite;
 }
@@ -69,6 +72,7 @@ p { color: #e1d6ed; }
   75% { transform: rotate(-3deg) translateX(-5px); }
   100% { transform: rotate(0deg) translateX(0); }
 }
+
 button {
   cursor: pointer;
   font-weight: bold;
@@ -92,7 +96,8 @@ button {
   margin: 40px auto 25px;
   max-width: 650px;
 }
-  #pack.burst {
+
+#pack.burst {
   animation: packBurst 0.6s ease-out;
 }
 
@@ -113,13 +118,6 @@ button {
     filter: brightness(1);
   }
 }
-  display: none;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin: 40px auto 25px;
-  max-width: 650px;
-}
 
 .card {
   width: min(27vw, 170px);
@@ -138,6 +136,7 @@ button {
   transition: transform 0.7s;
   transform-style: preserve-3d;
 }
+
 .card.shaking .card-inner {
   animation: cardShake 0.45s ease-in-out;
 }
@@ -149,6 +148,7 @@ button {
   60% { transform: rotateY(0deg) translateX(-4px); }
   80% { transform: rotateY(0deg) translateX(4px); }
 }
+
 .card.flipped .card-inner {
   transform: rotateY(180deg);
 }
@@ -202,7 +202,7 @@ const members = [
 ];
 
 function openPack() {
-    const cover = document.getElementById("cover");
+  const cover = document.getElementById("cover");
   const button = document.getElementById("openButton");
 
   if (!window.packReady) {
@@ -217,7 +217,8 @@ function openPack() {
 
     return;
   }
-    for (let i = 0; i < 20; i++) {
+
+  for (let i = 0; i < 20; i++) {
     const sparkle = document.createElement("div");
     sparkle.className = "sparkle";
     sparkle.textContent = "✦";
@@ -227,11 +228,13 @@ function openPack() {
 
     setTimeout(() => sparkle.remove(), 1500);
   }
+
   document.getElementById("opening").style.display = "none";
 
   const pack = document.getElementById("pack");
   pack.style.display = "flex";
-pack.classList.add("burst");
+  pack.classList.add("burst");
+
   document.getElementById("message").textContent =
     "Tap each card to reveal your member!";
 
@@ -251,21 +254,21 @@ pack.classList.add("burst");
       </div>
     `;
 
-   card.addEventListener("click", function() {
-  if (card.classList.contains("flipped")) return;
+    card.addEventListener("click", function() {
+      if (card.classList.contains("flipped")) return;
 
-  card.classList.add("shaking");
+      card.classList.add("shaking");
 
-  setTimeout(function() {
-    card.classList.remove("shaking");
-    card.classList.add("flipped");
+      setTimeout(function() {
+        card.classList.remove("shaking");
+        card.classList.add("flipped");
 
-    if (document.querySelectorAll(".card.flipped").length === 3) {
-      document.getElementById("message").textContent =
-        "ALL 3 CARDS REVEALED! THANK YOU FOR OPENING A PACK!";
-    }
-  }, 450);
-});
+        if (document.querySelectorAll(".card.flipped").length === 3) {
+          document.getElementById("message").textContent =
+            "ALL 3 CARDS REVEALED! THANK YOU FOR OPENING A PACK!";
+        }
+      }, 450);
+    });
 
     pack.appendChild(card);
   }
