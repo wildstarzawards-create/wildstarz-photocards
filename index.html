@@ -58,7 +58,17 @@ p { color: #e1d6ed; }
   margin: 0 auto 25px;
   border-radius: 12px;
 }
+#cover.shaking {
+  animation: packShake 0.15s infinite;
+}
 
+@keyframes packShake {
+  0% { transform: rotate(0deg) translateX(0); }
+  25% { transform: rotate(-3deg) translateX(-5px); }
+  50% { transform: rotate(3deg) translateX(5px); }
+  75% { transform: rotate(-3deg) translateX(-5px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
 button {
   cursor: pointer;
   font-weight: bold;
@@ -164,6 +174,21 @@ const members = [
 ];
 
 function openPack() {
+    const cover = document.getElementById("cover");
+  const button = document.getElementById("openButton");
+
+  if (!window.packReady) {
+    window.packReady = true;
+    button.disabled = true;
+    cover.classList.add("shaking");
+
+    setTimeout(function() {
+      cover.classList.remove("shaking");
+      openPack();
+    }, 1200);
+
+    return;
+  }
     for (let i = 0; i < 20; i++) {
     const sparkle = document.createElement("div");
     sparkle.className = "sparkle";
