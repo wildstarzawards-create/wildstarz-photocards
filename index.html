@@ -106,7 +106,30 @@ button {
   font-size: 16px;
   letter-spacing: 2px;
 }
+#codeInput {
+  display: block;
+  margin: 0 auto 15px;
+  padding: 14px;
+  width: min(80vw, 300px);
+  border: 2px solid #f5b6d9;
+  border-radius: 25px;
+  background: #210d1b;
+  color: white;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
 
+#codeInput::placeholder {
+  color: #d9a6c4;
+}
+
+#codeMessage {
+  min-height: 24px;
+  margin: 12px auto;
+  color: #ffd1eb;
+}
+  
 #pack {
   display: none;
   justify-content: center;
@@ -199,7 +222,14 @@ button {
 
 <div id="opening">
   <img id="cover" src="image5.png" alt="Wildstarz mystery pack">
-  <button id="openButton" onclick="openPack()">
+  <input
+  id="codeInput"
+  type="text"
+  placeholder="ENTER YOUR PACK CODE"
+  autocomplete="off"
+>
+<p id="codeMessage"></p>
+  <button id="openButton" onclick="checkPackCode()">
     OPEN YOUR PACK
   </button>
 </div>
@@ -224,7 +254,44 @@ const members = [
   "image9.png"
 ];
 
-function openPack() {
+async function checkPackCode() {
+  const input = document.getElementById("codeInput");
+  const message = document.getElementById("codeMessage");
+  const button = document.getElementById("openButton");
+
+  const code = input.value.trim().toUpperCase();
+
+  if (!code) {
+    message.textContent = "PLEASE ENTER YOUR PACK CODE!";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "CHECKING YOUR CODE...";
+
+  const { data, error } = await supabase.rpc(
+    "redeem_pack_code",
+    { p_code: code }
+  );
+
+  if (error) {
+    message.textContent = "SOMETHING WENT WRONG. PLEASE TRY AGAIN.";
+    button.disabled = false;
+    return;
+  }
+
+  if (data !== true) {
+    message.textContent = "INVALID OR ALREADY USED CODE!";
+    button.disabled = false;
+    return;
+  }
+
+  input.style.display = "none";
+  message.textContent = "CODE ACCEPTED! OPENING YOUR PACK...";
+
+  openPack();
+}
+  function openPack() {
   const cover = document.getElementById("cover");
   const button = document.getElementById("openButton");
 
