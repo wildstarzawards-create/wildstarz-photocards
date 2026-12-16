@@ -217,10 +217,31 @@ button {
 
 <body>
 
-<h1>WILDSTARZ</h1>
+<div id="accountPage">
+  <h1>WILDSTARZ</h1>
+  <h2>COLLECTOR ACCOUNT</h2>
+
+  <div id="signupSection">
+    <h3>CREATE ACCOUNT</h3>
+    <input id="usernameInput" type="text" placeholder="CHOOSE A USERNAME">
+    <input id="emailInput" type="email" placeholder="EMAIL ADDRESS">
+    <input id="passwordInput" type="password" placeholder="CREATE A PASSWORD">
+    <button onclick="createAccount()">SIGN UP</button>
+  </div>
+
+  <div id="loginSection">
+    <h3>ALREADY HAVE AN ACCOUNT?</h3>
+    <input id="loginEmail" type="email" placeholder="EMAIL ADDRESS">
+    <input id="loginPassword" type="password" placeholder="PASSWORD">
+    <button onclick="loginAccount()">LOG IN</button>
+  </div>
+
+  <p id="accountMessage"></p>
+</div>
+  <h1>WILDSTARZ</h1>
 <p>YOUR MYSTERY PHOTOCARD PACK</p>
 
-<div id="opening">
+<div id="opening" style="display:none;">
   <img id="cover" src="image5.png" alt="Wildstarz mystery pack">
   <input
   id="codeInput"
@@ -234,9 +255,9 @@ button {
   </button>
 </div>
 
-<div id="pack"></div>
+<div id="pack" style="display:none;"></div>
 
-<p id="message"></p>
+<p id="message" style="display:none;"></p>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://qsidoqkrsgsxfezkqdwg.supabase.co";
@@ -362,6 +383,59 @@ async function checkPackCode() {
 
     pack.appendChild(card);
   }
+}
+async function createAccount() {
+  const username = document.getElementById("usernameInput").value.trim();
+  const email = document.getElementById("emailInput").value.trim();
+  const password = document.getElementById("passwordInput").value;
+  const message = document.getElementById("accountMessage");
+
+  if (!username || !email || !password) {
+    message.textContent = "PLEASE FILL IN ALL FIELDS!";
+    return;
+  }
+
+  message.textContent = "CREATING YOUR ACCOUNT...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: { username: username }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "ACCOUNT CREATED! CHECK YOUR EMAIL TO CONFIRM IT, THEN LOG IN.";
+}
+
+async function loginAccount() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("accountMessage");
+
+  message.textContent = "LOGGING IN...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  document.getElementById("accountPage").style.display = "none";
+  document.getElementById("opening").style.display = "block";
+  document.getElementById("pack").style.display = "flex";
+  document.getElementById("message").style.display = "block";
+
+  message.textContent = "";
 }
 </script>
 
