@@ -418,7 +418,7 @@ async function createAccount() {
 
   message.textContent = "CREATING YOUR ACCOUNT...";
 
-  const { data, error } = await supabaseClient.auth.signUp({
+  const { error } = await supabaseClient.auth.signUp({
     email: email,
     password: password,
     options: {
@@ -431,7 +431,7 @@ async function createAccount() {
     return;
   }
 
-  message.textContent = "ACCOUNT CREATED! CHECK YOUR EMAIL TO CONFIRM IT, THEN LOG IN.";
+  message.textContent = "ACCOUNT CREATED! CHECK YOUR EMAIL TO CONFIRM IT.";
 }
 
 async function loginAccount() {
@@ -441,7 +441,7 @@ async function loginAccount() {
 
   message.textContent = "LOGGING IN...";
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
+  const { error } = await supabaseClient.auth.signInWithPassword({
     email: email,
     password: password
   });
