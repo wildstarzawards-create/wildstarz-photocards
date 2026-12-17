@@ -313,11 +313,13 @@ if (!userData.user) {
     return;
   }
 
-  if (data !== true) {
-    message.textContent = "INVALID OR ALREADY USED CODE!";
-    button.disabled = false;
-    return;
-  }
+ if (!data) {
+  message.textContent = "INVALID OR ALREADY USED CODE!";
+  button.disabled = false;
+  return;
+}
+
+window.currentSeries = data;
 
   input.style.display = "none";
   message.textContent = "CODE ACCEPTED! OPENING YOUR PACK...";
@@ -369,7 +371,7 @@ const { error: saveError } = await supabaseClient.rpc(
   "add_card_to_collection",
  {
   p_card_image: chosen,
-  p_series_id: "001"
+  p_series_id: "window.currentSeries"
 }
 
 if (saveError) {
@@ -472,7 +474,7 @@ async function showCollection() {
 
   const { data, error } = await supabaseClient
     .from("user_cards")
-    .select("card_image, quantity")
+.select("card_image, quantity, series_id")
     .order("card_image");
 
   if (error) {
