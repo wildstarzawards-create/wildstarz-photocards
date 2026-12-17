@@ -86,6 +86,31 @@ body::before {
   }
 }
 
+.card.rare-reveal {
+  animation: rareGlow 1.2s ease-in-out;
+  filter: drop-shadow(0 0 12px #ff69c9)
+          drop-shadow(0 0 25px #a855f7);
+}
+
+@keyframes rareGlow {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  40% {
+    transform: scale(1.12);
+    filter: brightness(1.8);
+  }
+  70% {
+    transform: scale(1.08);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
 /* PACK COVER */
 
 #cover {
@@ -747,21 +772,37 @@ if (window.currentSeries === "002") {
       </div>
     `;
 
-    card.addEventListener("click", function() {
-      if (card.classList.contains("flipped")) return;
+   
+card.addEventListener("click", function() {
+  if (card.classList.contains("flipped")) return;
 
-      card.classList.add("shaking");
+  const isRare =
+    window.currentSeries === "002" &&
+    selectedCard.name === "Wildstarz Group";
 
-      setTimeout(function() {
-        card.classList.remove("shaking");
-        card.classList.add("flipped");
+  card.classList.add("shaking");
 
-        if (document.querySelectorAll(".card.flipped").length === 3) {
-          document.getElementById("message").textContent =
-            "ALL 3 CARDS REVEALED! THANK YOU FOR OPENING A PACK!";
-        }
-      }, 450);
-    });
+  setTimeout(function() {
+    card.classList.remove("shaking");
+
+    if (isRare) {
+      card.classList.add("rare-reveal");
+    }
+
+    card.classList.add("flipped");
+
+    if (isRare) {
+      document.getElementById("message").textContent =
+        "✨ RARE PULL! WILDSTARZ GROUP! ✨";
+    } else if (
+      document.querySelectorAll(".card.flipped").length === 3
+    ) {
+      document.getElementById("message").textContent =
+        "ALL 3 CARDS REVEALED! THANK YOU FOR OPENING A PACK!";
+    }
+  }, 450);
+});
+
 
     pack.appendChild(card);
   }
