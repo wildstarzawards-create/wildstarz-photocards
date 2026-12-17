@@ -640,7 +640,7 @@ async function checkPackCode() {
     button.disabled = false;
     return;
   }
-
+console.log("SERIES RETURNED:", data);
   if (!data || !seriesInformation[data]) {
     message.textContent = "INVALID OR ALREADY USED CODE!";
     button.disabled = false;
