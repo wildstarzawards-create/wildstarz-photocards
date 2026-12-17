@@ -253,13 +253,12 @@ button {
   <button id="openButton" onclick="checkPackCode()">
     OPEN YOUR PACK
   </button>
-  <button onclick="showCollection()">
-  MY COLLECTION
-</button>
 </div>
 
 <div id="pack" style="display:none;"></div>
-
+<button id="collectionButton" onclick="showCollection()">
+  MY COLLECTION
+</button>
 <p id="message" style="display:none;"></p>
   <div id="collectionPage" style="display:none;">
   <h2>MY COLLECTION</h2>
@@ -368,8 +367,10 @@ async function openPack() {
     ];
 const { error: saveError } = await supabaseClient.rpc(
   "add_card_to_collection",
-  { p_card_image: chosen }
-);
+ {
+  p_card_image: chosen,
+  p_series_id: "001"
+}
 
 if (saveError) {
   document.getElementById("message").textContent =
