@@ -253,11 +253,19 @@ button {
   <button id="openButton" onclick="checkPackCode()">
     OPEN YOUR PACK
   </button>
+  <button onclick="showCollection()">
+  MY COLLECTION
+</button>
 </div>
 
 <div id="pack" style="display:none;"></div>
 
 <p id="message" style="display:none;"></p>
+  <div id="collectionPage" style="display:none;">
+  <h2>MY COLLECTION</h2>
+  <div id="collectionCards"></div>
+  <button onclick="backToPacks()">BACK TO PACKS</button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://qsidoqkrsgsxfezkqdwg.supabase.co";
@@ -436,6 +444,57 @@ async function loginAccount() {
   document.getElementById("message").style.display = "block";
 
   message.textContent = "";
+}
+async function showCollection() {
+  const collectionPage = document.getElementById("collectionPage");
+  const collectionCards = document.getElementById("collectionCards");
+
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("pack").style.display = "none";
+  document.getElementById("message").style.display = "none";
+
+  collectionPage.style.display = "block";
+  collectionCards.innerHTML = "LOADING YOUR COLLECTION...";
+
+  const { data, error } = await supabaseClient
+    .from("user_cards")
+    .select("card_image, quantity")
+    .order("card_image");
+
+  if (error) {
+    collectionCards.textContent = error.message;
+    return;
+  }
+
+  collectionCards.innerHTML = "";
+
+  if (data.length === 0) {
+    collectionCards.textContent = "YOUR COLLECTION IS EMPTY!";
+    return;
+  }
+
+  data.forEach(function(card) {
+    const item = document.createElement("div");
+
+    const image = document.createElement("img");
+    image.src = card.card_image;
+    image.alt = "Photocard";
+    image.style.width = "150px";
+
+    const quantity = document.createElement("p");
+    quantity.textContent = "QUANTITY: " + card.quantity;
+
+    item.appendChild(image);
+    item.appendChild(quantity);
+    collectionCards.appendChild(item);
+  });
+}
+
+function backToPacks() {
+  document.getElementById("collectionPage").style.display = "none";
+  document.getElementById("opening").style.display = "block";
+  document.getElementById("pack").style.display = "flex";
+  document.getElementById("message").style.display = "block";
 }
 </script>
 
