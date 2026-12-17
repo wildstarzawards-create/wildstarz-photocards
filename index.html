@@ -480,7 +480,14 @@ const members = [
   "image6.png",
   "image9.png"
 ];
-
+const memberNames = [
+  "Val",
+  "Mei",
+  "Lena",
+  "Lily",
+  "Ella",
+  "Rhea"
+];
 async function checkPackCode() {
   const input = document.getElementById("codeInput");
   const message = document.getElementById("codeMessage");
@@ -722,7 +729,8 @@ album.appendChild(percentage);
 
     const slot = document.createElement("div");
 const cardLabel = document.createElement("span");
-cardLabel.textContent = memberImage.replace(".png", "").toUpperCase();
+const memberIndex = members.indexOf(memberImage);
+cardLabel.textContent = memberNames[memberIndex].toUpperCase();
 cardLabel.className = "cardLabel";
 slot.appendChild(cardLabel);
     if (card) {
