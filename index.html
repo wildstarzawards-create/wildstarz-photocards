@@ -489,22 +489,51 @@ async function showCollection() {
     return;
   }
 
-  data.forEach(function(card) {
-    const item = document.createElement("div");
+const seriesList = ["001"];
 
-    const image = document.createElement("img");
-    image.src = card.card_image;
-    image.alt = "Photocard";
-    image.style.width = "150px";
+seriesList.forEach(function(series) {
+  const album = document.createElement("div");
+  album.className = "seriesAlbum";
 
-    const quantity = document.createElement("p");
-    quantity.textContent = "QUANTITY: " + card.quantity;
+  const title = document.createElement("h2");
+  title.textContent = "SERIES " + series;
 
-    item.appendChild(image);
-    item.appendChild(quantity);
-    collectionCards.appendChild(item);
+  const seriesCards = data.filter(function(card) {
+    return card.series_id === series;
   });
-}
+
+  const progress = document.createElement("p");
+  progress.textContent =
+    seriesCards.length + " / 6 UNIQUE CARDS COLLECTED";
+
+  album.appendChild(title);
+  album.appendChild(progress);
+
+  collectionCards.appendChild(album);
+
+  members.forEach(function(memberImage) {
+    const card = seriesCards.find(function(card) {
+      return card.card_image === memberImage;
+    });
+
+    const slot = document.createElement("div");
+
+    if (card) {
+      const image = document.createElement("img");
+      image.src = card.card_image;
+      image.style.width = "120px";
+      slot.appendChild(image);
+
+      const quantity = document.createElement("p");
+      quantity.textContent = "x" + card.quantity;
+      slot.appendChild(quantity);
+    } else {
+      slot.textContent = "NOT COLLECTED YET";
+    }
+
+    album.appendChild(slot);
+  });
+});
 
 function backToPacks() {
   document.getElementById("collectionPage").style.display = "none";
