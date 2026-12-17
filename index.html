@@ -492,6 +492,8 @@ const supabaseClient = window.supabase.createClient(
 
 const cardBack = "image0.png";
 
+const series002CardBack = "series002back.png";
+
 /* SERIES 001 */
 
 const members = [
@@ -647,6 +649,9 @@ async function checkPackCode() {
 
   window.currentSeries = data;
 
+const cover = document.getElementById("cover");
+cover.src = data === "002" ? "series002front.png" : "image5.png";
+
   input.style.display = "none";
   message.textContent = "CODE ACCEPTED! OPENING YOUR PACK...";
 
@@ -723,7 +728,7 @@ async function openPack() {
 
     card.innerHTML = `
       <div class="card-inner">
-        <img class="face back" src="${cardBack}" alt="Card back">
+<img class="face back" src="${window.currentSeries === "002" ? series002CardBack : cardBack}" alt="Card back">
         <img class="face front" src="${chosen}" alt="Member card">
       </div>
     `;
