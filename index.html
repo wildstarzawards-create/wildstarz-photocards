@@ -703,9 +703,23 @@ async function openPack() {
     seriesInformation[window.currentSeries].cards;
 
   for (let i = 0; i < 3; i++) {
-    const selectedCard = cardsToChooseFrom[
-      Math.floor(Math.random() * cardsToChooseFrom.length)
+    let selectedCard;
+
+if (window.currentSeries === "002") {
+  const randomNumber = Math.random();
+
+  if (randomNumber < 0.05) {
+    selectedCard = series002Cards[6];
+  } else {
+    selectedCard = series002Cards[
+      Math.floor(Math.random() * 6)
     ];
+  }
+} else {
+  selectedCard = cardsToChooseFrom[
+    Math.floor(Math.random() * cardsToChooseFrom.length)
+  ];
+}
 
     const chosen = selectedCard.image;
 
