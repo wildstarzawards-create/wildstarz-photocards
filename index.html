@@ -283,6 +283,60 @@ button {
     gap: 8px;
   }
 }
+  /* WILDSTARZ COLLECTION BOOK COVER */
+
+#bookCover {
+  background: linear-gradient(145deg, #f8cbd9, #eaa9c0);
+  border: 5px solid #d991ac;
+  border-radius: 18px;
+  padding: 55px 20px;
+  max-width: 420px;
+  min-height: 470px;
+  margin: 30px auto;
+  text-align: center;
+  color: #75445b;
+  box-shadow: 8px 10px 0 #d9a0b5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#bookCover h1 {
+  font-size: 38px;
+  letter-spacing: 5px;
+  margin-bottom: 5px;
+}
+
+#bookCover h2 {
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+
+#bookCover p {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.coverDecoration {
+  font-size: 35px;
+  margin-bottom: 25px;
+}
+
+.coverStars {
+  font-size: 28px;
+  margin: 25px 0;
+}
+
+#bookCover button {
+  background: #fff8f8;
+  color: #b96e8d;
+  border: 2px solid #d991ac;
+  border-radius: 25px;
+  padding: 13px 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
 </style>
 </head>
 
@@ -331,10 +385,29 @@ button {
   MY COLLECTION
 </button>
 <p id="message" style="display:none;"></p>
-  <div id="collectionPage" style="display:none;">
-  <h2>MY COLLECTION</h2>
-  <div id="collectionCards"></div>
-  <button onclick="backToPacks()">BACK TO PACKS</button>
+ <div id="collectionPage" style="display:none;">
+
+  <div id="bookCover">
+    <div class="coverDecoration">✦ W ✦</div>
+
+    <h1>WILDSTARZ</h1>
+    <h2>MY COLLECTION BOOK</h2>
+
+    <p>✧ MY LITTLE WORLD OF PHOTOCARDS ✧</p>
+
+    <div class="coverStars">♡ ✦ ☆ ✦ ♡</div>
+
+    <button onclick="openCollectionBook()">
+      OPEN MY BOOK ♡
+    </button>
+  </div>
+
+  <div id="collectionBook" style="display:none;">
+    <h2>MY COLLECTION</h2>
+    <div id="collectionCards"></div>
+    <button onclick="backToPacks()">BACK TO PACKS</button>
+  </div>
+
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -606,7 +679,11 @@ seriesList.forEach(function(series) {
   });
 });
 }
-function backToPacks() {
+function openCollectionBook() {
+  document.getElementById("bookCover").style.display = "none";
+  document.getElementById("collectionBook").style.display = "block";
+}
+  function backToPacks() {
   document.getElementById("collectionPage").style.display = "none";
   document.getElementById("opening").style.display = "block";
   document.getElementById("pack").style.display = "flex";
