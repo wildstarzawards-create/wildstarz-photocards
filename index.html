@@ -2,13 +2,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WILDSTARZ Mystery Packs</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -29,14 +32,21 @@ h1 {
   text-shadow: 0 0 10px #ff69b4, 0 0 25px #e83e91;
 }
 
-p { color: #e1d6ed; }
+p {
+  color: #e1d6ed;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+}
 
 #opening {
   margin: 25px auto;
 }
 
 body::before {
-  content: "✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦";
+  content: "✦ · ✧ · ✦ · ✧ · ✦";
   position: fixed;
   inset: 0;
   width: 100%;
@@ -49,7 +59,10 @@ body::before {
   text-align: center;
   z-index: -1;
 }
-  .sparkle {
+
+/* SPARKLES */
+
+.sparkle {
   position: fixed;
   pointer-events: none;
   color: #ffd6f2;
@@ -73,6 +86,8 @@ body::before {
   }
 }
 
+/* PACK COVER */
+
 #cover {
   width: min(85vw, 350px);
   display: block;
@@ -92,10 +107,7 @@ body::before {
   100% { transform: rotate(0deg) translateX(0); }
 }
 
-button {
-  cursor: pointer;
-  font-weight: bold;
-}
+/* PACK CODE */
 
 #openButton {
   background: #f5b6d9;
@@ -106,6 +118,7 @@ button {
   font-size: 16px;
   letter-spacing: 2px;
 }
+
 #codeInput {
   display: block;
   margin: 0 auto 15px;
@@ -129,7 +142,9 @@ button {
   margin: 12px auto;
   color: #ffd1eb;
 }
-  
+
+/* REVEALED PACK */
+
 #pack {
   display: none;
   justify-content: center;
@@ -212,7 +227,8 @@ button {
 #message {
   margin-top: 25px;
 }
-/* WILDSTARZ SCRAPBOOK */
+
+/* COLLECTION BOOK */
 
 #collectionPage {
   background: #fff8f8;
@@ -224,66 +240,7 @@ button {
   font-family: Georgia, serif;
 }
 
-#collectionPage > h2 {
-  text-align: center;
-  color: #d77e9e;
-  letter-spacing: 3px;
-  font-size: 28px;
-}
-
-.seriesAlbum {
-  background: #fffdf7;
-  border: 2px solid #eadbd5;
-  border-radius: 12px;
-  padding: 22px;
-  margin: 25px 0;
-  box-shadow: 3px 4px 10px #00000012;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.seriesAlbum h2 {
-  grid-column: 1 / -1;
-  text-align: center;
-  color: #c87998;
-  letter-spacing: 3px;
-}
-
-.seriesAlbum p {
-  text-align: center;
-  grid-column: 1 / -1;
-}
-
-.seriesAlbum > div {
-  background: #fff5f5;
-  border: 2px dashed #e8b7c7;
-  border-radius: 8px;
-  min-height: 155px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 11px;
-  color: #b77b91;
-}
-
-.seriesAlbum img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 5px;
-  box-shadow: 2px 3px 6px #00000020;
-}
-
-@media (max-width: 450px) {
-  .seriesAlbum {
-    padding: 12px;
-    gap: 8px;
-  }
-}
-  /* WILDSTARZ COLLECTION BOOK COVER */
+/* BOOK COVER */
 
 #bookCover {
   background: linear-gradient(145deg, #f8cbd9, #eaa9c0);
@@ -316,6 +273,7 @@ button {
 #bookCover p {
   font-size: 11px;
   letter-spacing: 2px;
+  color: #75445b;
 }
 
 .coverDecoration {
@@ -337,11 +295,25 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-  /* ALBUM SERIES HEADER */
+
+/* SERIES ALBUM PAGES */
+
+.seriesAlbum {
+  background: #fffdf7;
+  border: 2px solid #eadbd5;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 25px 0;
+  box-shadow: 3px 4px 10px #00000012;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
 
 .albumHeader {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 10px;
+  grid-column: 1 / -1;
 }
 
 .seriesTab {
@@ -367,17 +339,39 @@ button {
   letter-spacing: 2px;
   color: #a58b91;
 }
-  .albumHeader + .seriesAlbum {
-  margin-top: 20px;
-}
 
 .seriesAlbum > p {
   color: #b96e8d;
   font-weight: bold;
   letter-spacing: 1px;
   font-size: 12px;
+  text-align: center;
+  grid-column: 1 / -1;
 }
-  .cardLabel {
+
+.seriesAlbum > div:not(.albumHeader) {
+  background: #fff5f5;
+  border: 2px dashed #e8b7c7;
+  border-radius: 8px;
+  min-height: 155px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  color: #b77b91;
+}
+
+.seriesAlbum img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 2px 3px 6px #00000020;
+}
+
+.cardLabel {
   display: inline-block;
   background: #f1d4df;
   color: #87536b;
@@ -388,10 +382,19 @@ button {
   letter-spacing: 1px;
   margin-bottom: 10px;
 }
+
+@media (max-width: 450px) {
+  .seriesAlbum {
+    padding: 12px;
+    gap: 8px;
+  }
+}
 </style>
 </head>
 
 <body>
+
+<!-- ACCOUNT PAGE -->
 
 <div id="accountPage">
   <h1>WILDSTARZ</h1>
@@ -414,29 +417,40 @@ button {
 
   <p id="accountMessage"></p>
 </div>
-  <h1>WILDSTARZ</h1>
+
+<!-- MAIN PACK PAGE -->
+
+<h1>WILDSTARZ</h1>
 <p>YOUR MYSTERY PHOTOCARD PACK</p>
 
 <div id="opening" style="display:none;">
   <img id="cover" src="image5.png" alt="Wildstarz mystery pack">
+
   <input
-  id="codeInput"
-  type="text"
-  placeholder="ENTER YOUR PACK CODE"
-  autocomplete="off"
->
-<p id="codeMessage"></p>
+    id="codeInput"
+    type="text"
+    placeholder="ENTER YOUR PACK CODE"
+    autocomplete="off"
+  >
+
+  <p id="codeMessage"></p>
+
   <button id="openButton" onclick="checkPackCode()">
     OPEN YOUR PACK
   </button>
 </div>
 
 <div id="pack" style="display:none;"></div>
+
 <button id="collectionButton" onclick="showCollection()">
   MY COLLECTION
 </button>
+
 <p id="message" style="display:none;"></p>
- <div id="collectionPage" style="display:none;">
+
+<!-- COLLECTION BOOK -->
+
+<div id="collectionPage" style="display:none;">
 
   <div id="bookCover">
     <div class="coverDecoration">✦ W ✦</div>
@@ -454,23 +468,31 @@ button {
   </div>
 
   <div id="collectionBook" style="display:none;">
-    <div class="albumHeader">
-  <span class="seriesTab">SERIES 001</span>
-  <h2>MY COLLECTION</h2>
-  <p>THE WILDSTARZ PHOTOCARD ARCHIVE</p>
-</div>
     <div id="collectionCards"></div>
-    <button onclick="backToPacks()">BACK TO PACKS</button>
+
+    <button onclick="backToPacks()">
+      BACK TO PACKS
+    </button>
   </div>
 
 </div>
+
+<!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://qsidoqkrsgsxfezkqdwg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WiOHh1VAbgqD29IUWOrHlQ_wy0RJyMY";
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const cardBack = "image0.png";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const cardBack = "image0.png";
+
+/* SERIES 001 */
 
 const members = [
   "image1%20(1).png",
@@ -480,6 +502,7 @@ const members = [
   "image6.png",
   "image9.png"
 ];
+
 const memberNames = [
   "Lily",
   "Val",
@@ -488,18 +511,115 @@ const memberNames = [
   "Ella",
   "Rhea"
 ];
+
+/* SERIES 002 */
+
+const series002Cards = [
+  { image: "series002val.png", name: "Val" },
+  { image: "series002mei.png", name: "Mei" },
+  { image: "series002lena.png", name: "Lena" },
+  { image: "series002lily.png", name: "Lily" },
+  { image: "series002ella.png", name: "Ella" },
+  { image: "series002rhea.png", name: "Rhea" },
+  { image: "series002group.png", name: "Wildstarz Group" }
+];
+
+/* SERIES INFORMATION */
+
+const seriesInformation = {
+  "001": {
+    cards: members.map(function(image, index) {
+      return {
+        image: image,
+        name: memberNames[index]
+      };
+    }),
+    total: 6
+  },
+
+  "002": {
+    cards: series002Cards,
+    total: 7
+  }
+};
+
+
+/* CREATE ACCOUNT */
+
+async function createAccount() {
+  const username = document.getElementById("usernameInput").value.trim();
+  const email = document.getElementById("emailInput").value.trim();
+  const password = document.getElementById("passwordInput").value;
+  const message = document.getElementById("accountMessage");
+
+  if (!username || !email || !password) {
+    message.textContent = "PLEASE FILL IN ALL FIELDS!";
+    return;
+  }
+
+  message.textContent = "CREATING YOUR ACCOUNT...";
+
+  const { error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: { username: username }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "ACCOUNT CREATED! CHECK YOUR EMAIL TO CONFIRM IT.";
+}
+
+
+/* LOGIN */
+
+async function loginAccount() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("accountMessage");
+
+  message.textContent = "LOGGING IN...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  document.getElementById("accountPage").style.display = "none";
+  document.getElementById("opening").style.display = "block";
+  document.getElementById("pack").style.display = "flex";
+  document.getElementById("message").style.display = "block";
+
+  message.textContent = "";
+}
+
+
+/* CHECK PACK CODE */
+
 async function checkPackCode() {
   const input = document.getElementById("codeInput");
   const message = document.getElementById("codeMessage");
   const button = document.getElementById("openButton");
 
   const code = input.value.trim().toUpperCase();
-const { data: userData } = await supabaseClient.auth.getUser();
 
-if (!userData.user) {
-  message.textContent = "PLEASE LOG IN FIRST!";
-  return;
-}
+  const { data: userData } = await supabaseClient.auth.getUser();
+
+  if (!userData.user) {
+    message.textContent = "PLEASE LOG IN FIRST!";
+    return;
+  }
+
   if (!code) {
     message.textContent = "PLEASE ENTER YOUR PACK CODE!";
     return;
@@ -519,19 +639,23 @@ if (!userData.user) {
     return;
   }
 
- if (!data) {
-  message.textContent = "INVALID OR ALREADY USED CODE!";
-  button.disabled = false;
-  return;
-}
+  if (!data || !seriesInformation[data]) {
+    message.textContent = "INVALID OR ALREADY USED CODE!";
+    button.disabled = false;
+    return;
+  }
 
-window.currentSeries = data;
+  window.currentSeries = data;
 
   input.style.display = "none";
   message.textContent = "CODE ACCEPTED! OPENING YOUR PACK...";
 
   openPack();
 }
+
+
+/* OPEN PACK */
+
 async function openPack() {
   const cover = document.getElementById("cover");
   const button = document.getElementById("openButton");
@@ -563,27 +687,36 @@ async function openPack() {
   document.getElementById("opening").style.display = "none";
 
   const pack = document.getElementById("pack");
+  pack.innerHTML = "";
   pack.style.display = "flex";
   pack.classList.add("burst");
 
   document.getElementById("message").textContent =
     "Tap each card to reveal your member!";
 
+  const cardsToChooseFrom =
+    seriesInformation[window.currentSeries].cards;
+
   for (let i = 0; i < 3; i++) {
-    const chosen = members[
-      Math.floor(Math.random() * members.length)
+    const selectedCard = cardsToChooseFrom[
+      Math.floor(Math.random() * cardsToChooseFrom.length)
     ];
-const { error: saveError } = await supabaseClient.rpc(
-  "add_card_to_collection",
-  {
-    p_card_image: chosen,
-    p_series_id: window.currentSeries
-  }
-);
-if (saveError) {
-  document.getElementById("message").textContent =
-    "THERE WAS A PROBLEM SAVING YOUR CARD: " + saveError.message;
-}
+
+    const chosen = selectedCard.image;
+
+    const { error: saveError } = await supabaseClient.rpc(
+      "add_card_to_collection",
+      {
+        p_card_image: chosen,
+        p_series_id: window.currentSeries
+      }
+    );
+
+    if (saveError) {
+      document.getElementById("message").textContent =
+        "THERE WAS A PROBLEM SAVING YOUR CARD: " + saveError.message;
+    }
+
     const card = document.createElement("button");
     card.className = "card";
     card.type = "button";
@@ -614,59 +747,10 @@ if (saveError) {
     pack.appendChild(card);
   }
 }
-async function createAccount() {
-  const username = document.getElementById("usernameInput").value.trim();
-  const email = document.getElementById("emailInput").value.trim();
-  const password = document.getElementById("passwordInput").value;
-  const message = document.getElementById("accountMessage");
 
-  if (!username || !email || !password) {
-    message.textContent = "PLEASE FILL IN ALL FIELDS!";
-    return;
-  }
 
-  message.textContent = "CREATING YOUR ACCOUNT...";
+/* SHOW COLLECTION */
 
-  const { error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      data: { username: username }
-    }
-  });
-
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
-
-  message.textContent = "ACCOUNT CREATED! CHECK YOUR EMAIL TO CONFIRM IT.";
-}
-
-async function loginAccount() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const message = document.getElementById("accountMessage");
-
-  message.textContent = "LOGGING IN...";
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
-
-  document.getElementById("accountPage").style.display = "none";
-  document.getElementById("opening").style.display = "block";
-  document.getElementById("pack").style.display = "flex";
-  document.getElementById("message").style.display = "block";
-
-  message.textContent = "";
-}
 async function showCollection() {
   const collectionPage = document.getElementById("collectionPage");
   const collectionCards = document.getElementById("collectionCards");
@@ -674,13 +758,18 @@ async function showCollection() {
   document.getElementById("opening").style.display = "none";
   document.getElementById("pack").style.display = "none";
   document.getElementById("message").style.display = "none";
+  document.getElementById("collectionButton").style.display = "none";
 
   collectionPage.style.display = "block";
+
+  document.getElementById("bookCover").style.display = "flex";
+  document.getElementById("collectionBook").style.display = "none";
+
   collectionCards.innerHTML = "LOADING YOUR COLLECTION...";
 
   const { data, error } = await supabaseClient
     .from("user_cards")
-.select("card_image, quantity, series_id")
+    .select("card_image, quantity, series_id")
     .order("card_image");
 
   if (error) {
@@ -690,75 +779,115 @@ async function showCollection() {
 
   collectionCards.innerHTML = "";
 
-  if (data.length === 0) {
-    collectionCards.textContent = "YOUR COLLECTION IS EMPTY!";
-    return;
-  }
+  const seriesList = ["001", "002"];
 
-const seriesList = ["001"];
+  seriesList.forEach(function(series) {
+    const info = seriesInformation[series];
 
-seriesList.forEach(function(series) {
-  const album = document.createElement("div");
-  album.className = "seriesAlbum";
+    const album = document.createElement("div");
+    album.className = "seriesAlbum";
 
-  const title = document.createElement("h2");
-  title.textContent = "SERIES " + series;
-
-  const seriesCards = data.filter(function(card) {
-    return card.series_id === series;
-  });
-
-  const progress = document.createElement("p");
-  progress.textContent =
-  "♡ " + seriesCards.length + " / 6 CARDS COLLECTED ♡";
-
-  album.appendChild(title);
-  album.appendChild(progress);
-const percentage = document.createElement("p");
-
-percentage.textContent =
-  Math.round((seriesCards.length / 6) * 100) + "% COMPLETE";
-
-album.appendChild(percentage);
-  collectionCards.appendChild(album);
-
-  members.forEach(function(memberImage) {
-    const card = seriesCards.find(function(card) {
-      return card.card_image === memberImage;
+    const seriesCards = data.filter(function(card) {
+      return card.series_id === series;
     });
 
-    const slot = document.createElement("div");
-const cardLabel = document.createElement("span");
-const memberIndex = members.indexOf(memberImage);
-cardLabel.textContent = memberNames[memberIndex].toUpperCase();
-cardLabel.className = "cardLabel";
-slot.appendChild(cardLabel);
-    if (card) {
-      const image = document.createElement("img");
-      image.src = card.card_image;
-      image.style.width = "120px";
-      slot.appendChild(image);
+    /* HEADER */
 
-      const quantity = document.createElement("p");
-      quantity.textContent = "x" + card.quantity;
-      slot.appendChild(quantity);
-    } else {
-      slot.textContent = "NOT COLLECTED YET";
-    }
+    const header = document.createElement("div");
+    header.className = "albumHeader";
 
-    album.appendChild(slot);
+    const tab = document.createElement("span");
+    tab.className = "seriesTab";
+    tab.textContent = "SERIES " + series;
+
+    const title = document.createElement("h2");
+    title.textContent = "MY COLLECTION";
+
+    const subtitle = document.createElement("p");
+    subtitle.textContent = "THE WILDSTARZ PHOTOCARD ARCHIVE";
+
+    header.appendChild(tab);
+    header.appendChild(title);
+    header.appendChild(subtitle);
+
+    album.appendChild(header);
+
+    /* PROGRESS */
+
+    const collectedCount = info.cards.filter(function(cardInfo) {
+      return seriesCards.some(function(card) {
+        return card.card_image === cardInfo.image;
+      });
+    }).length;
+
+    const progress = document.createElement("p");
+
+    progress.textContent =
+      "♡ " + collectedCount + " / " + info.total + " CARDS COLLECTED ♡";
+
+    album.appendChild(progress);
+
+    const percentage = document.createElement("p");
+
+    percentage.textContent =
+      Math.round((collectedCount / info.total) * 100) + "% COMPLETE";
+
+    album.appendChild(percentage);
+
+    /* CARD SLOTS */
+
+    info.cards.forEach(function(cardInfo) {
+      const card = seriesCards.find(function(card) {
+        return card.card_image === cardInfo.image;
+      });
+
+      const slot = document.createElement("div");
+
+      const cardLabel = document.createElement("span");
+      cardLabel.textContent = cardInfo.name.toUpperCase();
+      cardLabel.className = "cardLabel";
+
+      slot.appendChild(cardLabel);
+
+      if (card) {
+        const image = document.createElement("img");
+        image.src = card.card_image;
+        image.style.width = "120px";
+        slot.appendChild(image);
+
+        const quantity = document.createElement("p");
+        quantity.textContent = "x" + card.quantity;
+        slot.appendChild(quantity);
+      } else {
+        const missing = document.createElement("p");
+        missing.textContent = "NOT COLLECTED YET";
+        slot.appendChild(missing);
+      }
+
+      album.appendChild(slot);
+    });
+
+    collectionCards.appendChild(album);
   });
-});
 }
+
+
+/* OPEN COLLECTION BOOK */
+
 function openCollectionBook() {
   document.getElementById("bookCover").style.display = "none";
   document.getElementById("collectionBook").style.display = "block";
 }
-  function backToPacks() {
+
+
+/* BACK TO PACKS */
+
+function backToPacks() {
   document.getElementById("collectionPage").style.display = "none";
   document.getElementById("opening").style.display = "block";
   document.getElementById("pack").style.display = "flex";
   document.getElementById("message").style.display = "block";
+  document.getElementById("collectionButton").style.display = "inline-block";
 }
 </script>
 
