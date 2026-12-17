@@ -289,7 +289,12 @@ async function checkPackCode() {
   const button = document.getElementById("openButton");
 
   const code = input.value.trim().toUpperCase();
+const { data: userData } = await supabaseClient.auth.getUser();
 
+if (!userData.user) {
+  message.textContent = "PLEASE LOG IN FIRST!";
+  return;
+}
   if (!code) {
     message.textContent = "PLEASE ENTER YOUR PACK CODE!";
     return;
@@ -320,7 +325,7 @@ async function checkPackCode() {
 
   openPack();
 }
-  function openPack() {
+async function openPack() { {
   const cover = document.getElementById("cover");
   const button = document.getElementById("openButton");
 
@@ -361,7 +366,15 @@ async function checkPackCode() {
     const chosen = members[
       Math.floor(Math.random() * members.length)
     ];
+const { error: saveError } = await supabaseClient.rpc(
+  "add_card_to_collection",
+  { p_card_image: chosen }
+);
 
+if (saveError) {
+  document.getElementById("message").textContent =
+    "THERE WAS A PROBLEM SAVING YOUR CARD: " + saveError.message;
+}
     const card = document.createElement("button");
     card.className = "card";
     card.type = "button";
