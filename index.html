@@ -337,6 +337,57 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
+  /* ALBUM SERIES HEADER */
+
+.albumHeader {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.seriesTab {
+  display: inline-block;
+  background: #e9b2c5;
+  color: #713f55;
+  padding: 9px 22px;
+  border-radius: 5px 5px 0 0;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  box-shadow: 2px 2px 4px #00000015;
+}
+
+.albumHeader h2 {
+  color: #b96e8d;
+  letter-spacing: 4px;
+  margin-bottom: 5px;
+}
+
+.albumHeader p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a58b91;
+}
+  .albumHeader + .seriesAlbum {
+  margin-top: 20px;
+}
+
+.seriesAlbum > p {
+  color: #b96e8d;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 12px;
+}
+  .cardLabel {
+  display: inline-block;
+  background: #f1d4df;
+  color: #87536b;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
 </style>
 </head>
 
@@ -403,7 +454,11 @@ button {
   </div>
 
   <div id="collectionBook" style="display:none;">
-    <h2>MY COLLECTION</h2>
+    <div class="albumHeader">
+  <span class="seriesTab">SERIES 001</span>
+  <h2>MY COLLECTION</h2>
+  <p>THE WILDSTARZ PHOTOCARD ARCHIVE</p>
+</div>
     <div id="collectionCards"></div>
     <button onclick="backToPacks()">BACK TO PACKS</button>
   </div>
@@ -648,11 +703,16 @@ seriesList.forEach(function(series) {
 
   const progress = document.createElement("p");
   progress.textContent =
-    seriesCards.length + " / 6 UNIQUE CARDS COLLECTED";
+  "♡ " + seriesCards.length + " / 6 CARDS COLLECTED ♡";
 
   album.appendChild(title);
   album.appendChild(progress);
+const percentage = document.createElement("p");
 
+percentage.textContent =
+  Math.round((seriesCards.length / 6) * 100) + "% COMPLETE";
+
+album.appendChild(percentage);
   collectionCards.appendChild(album);
 
   members.forEach(function(memberImage) {
@@ -661,7 +721,10 @@ seriesList.forEach(function(series) {
     });
 
     const slot = document.createElement("div");
-
+const cardLabel = document.createElement("span");
+cardLabel.textContent = memberImage.replace(".png", "").toUpperCase();
+cardLabel.className = "cardLabel";
+slot.appendChild(cardLabel);
     if (card) {
       const image = document.createElement("img");
       image.src = card.card_image;
